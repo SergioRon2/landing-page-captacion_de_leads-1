@@ -1,11 +1,20 @@
+'use client';
 import Image from "next/image";
 import Testimonials from "./testimonials/Testimonials";
+import { motion } from "framer-motion";
+import React from "react";
 
 export default function Home() {
   return (
     <main className="flex flex-col gap-20">
       {/* section 1 */}
-      <div className="flex items-center justify-center h-screen">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        viewport={{ once: true, amount: 0.2 }}
+        className="flex items-center justify-center h-screen"
+      >
         <div className="flex-col items-center justify-center w-1/3 h-full hidden lg:flex hover:scale-101 transition-transform duration-300">
           <Image
             src="/banners/banner-main.webp"
@@ -47,10 +56,16 @@ export default function Home() {
             <span>No spam. Unsubscribe anytime.</span>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* section 2 */}
-      <div className="flex items-center justify-center h-screen flex-col lg:flex-row gap-10">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        viewport={{ once: true, amount: 0.2 }}
+        className="flex items-center justify-center h-screen flex-col lg:flex-row gap-10"
+      >
         <div className="text-center text-sm text-cyan-700 w-full px-4 lg:w-1/2 h-full flex items-center justify-center py-20 flex-col rounded-bl-full gap-5">
           <h1 className="text-7xl font-bold text-center">Key benefits</h1>
           <ul className="text-left text-lg text-cyan-900 list-decimal list-inside space-y-3">
@@ -67,33 +82,51 @@ export default function Home() {
             src="/banners/banner-main-2.webp"
             alt="Logo"
             draggable={false}
-            width={700}
-            height={700}
+            width={500}
+            height={500}
             className="rounded-tl-none rounded-full shadow-lg"
           />
         </div>
-      </div>
+      </motion.div>
 
       {/* section 3 */}
-      <div className="flex items-center justify-center py-48 relative">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        viewport={{ once: true, amount: 0.2 }}
+        className="flex items-center justify-center py-48 relative"
+      >
         <div className="text-center z-20 text-sm w-full px-2 lg:w-1/2 h-full flex items-center justify-center flex-col gap-12">
           <h1 className="text-7xl font-bold text-center text-cyan-700">Why choose our guide?</h1>
           <p className="text-center text-cyan-900">
             Our guide has been designed by financial experts with years of experience helping beginners take their first steps in the world of investing.
           </p>
         </div>
-      </div>
+      </motion.div>
 
       {/* section 4 */}
-      <div className="flex flex-col h-auto items-center justify-center py-20 my-8 gap-10 bg-cyan-700">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        viewport={{ once: true, amount: 0.2 }}
+        className="flex flex-col h-auto items-center justify-center py-20 my-8 gap-10 bg-cyan-700"
+      >
         <h2 className="text-5xl font-bold text-white mb-8">Testimonials</h2>
         <div className="flex flex-col lg:flex-row items-center justify-center gap-8 w-full">
           <Testimonials />
         </div>
-      </div>
+      </motion.div>
 
       {/* section 5 */}
-      <div className="flex flex-col items-center h-auto justify-start gap-10">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        viewport={{ once: true, amount: 0.2 }}
+        className="flex flex-col items-center h-auto justify-start gap-10"
+      >
         <h2 className="text-5xl font-bold text-cyan-700">Interested? Register here</h2>
         <div className="flex flex-col lg:flex-row items-center justify-center w-full">
           <form className="max-w-lg mx-auto bg-white p-6 rounded-2xl shadow-lg">
@@ -183,7 +216,7 @@ export default function Home() {
             </div>
           </form>
         </div>
-      </div>
+      </motion.div>
     </main>
   );
 }
